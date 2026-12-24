@@ -1,0 +1,96 @@
+{
+  "admins": [
+    {
+      "id": 1,
+      "name": "Admin Kavya",
+      "password": "admin123"
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Anil Rao",
+      "phone": "9000000001",
+      "password": "anil123",
+      "blocked": []
+    },
+    {
+      "id": 2,
+      "name": "Dr. Priya Sharma",
+      "phone": "9000000002",
+      "password": "priya123",
+      "blocked": []
+    },
+    {
+      "id": 3,
+      "name": "Dr. Farhan Ali",
+      "phone": "9000000003",
+      "password": "farhan123",
+      "blocked": []
+    }
+  ],
+  "patients": [
+    {
+      "name": "ggg",
+      "phone": "7777777777",
+      "id": 1
+    },
+    {
+      "name": "raju",
+      "phone": "1111111111",
+      "id": 2
+    }
+  ],
+  "appointments": [
+    {
+      "name": "ggg",
+      "phone": "7777777777",
+      "reason": "wwwwwww",
+      "doctorId": 3,
+      "date": "2026-12-24",
+      "time": "17:00",
+      "emergency": true,
+      "status": "done",
+      "bookedAt": 1798094947259,
+      "id": 1,
+      "record": {
+        "name": "ggg",
+        "medicines": [
+          {
+            "name": "sdfgn",
+            "morning": true,
+            "afternoon": false,
+            "night": true
+          },
+          {
+            "name": "mnbv",
+            "morning": true,
+            "afternoon": true,
+            "night": true
+          }
+        ],
+        "age": "12",
+        "weight": "44",
+        "height": "100",
+        "pulse": "45",
+        "sugar": "77",
+        "bp": "55",
+        "description": "werty"
+      }
+    },
+    {
+      "doctorId": 3,
+      "date": "2026-12-24",
+      "time": "16:00",
+      "phone": "1111111111",
+      "name": "raju",
+      "status": "booked",
+      "bookedAt": 1798095057782,
+      "id": 2
+    }
+  ],
+  "contacts": {
+    "admin": "9000000000",
+    "ambulance": "108"
+  }
+}
