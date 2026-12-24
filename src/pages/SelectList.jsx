@@ -10,7 +10,7 @@ export default function SelectList({ role }) {
   const people = db[role + "s"] || [];
 
   return (
-    <main className="min-h-screen bg-fuchsia-50 flex items-center justify-center px-4 py-10">
+    <main className="min-h-screen bg-violet-50 flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
