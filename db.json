@@ -3,7 +3,8 @@
     {
       "id": 1,
       "name": "Admin Kavya",
-      "password": "admin123"
+      "password": "admin123",
+      "phone": "9876543210"
     }
   ],
   "doctors": [
