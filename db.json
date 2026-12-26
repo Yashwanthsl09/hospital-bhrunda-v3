@@ -13,7 +13,9 @@
       "name": "Dr. Anil Rao",
       "phone": "9000000001",
       "password": "anil123",
-      "blocked": []
+      "blocked": [
+        "2026-12-30"
+      ]
     },
     {
       "id": 2,
@@ -40,6 +42,16 @@
       "name": "raju",
       "phone": "1111111111",
       "id": 2
+    },
+    {
+      "name": "muttu",
+      "phone": "8888888888",
+      "id": 3
+    },
+    {
+      "name": "rohan",
+      "phone": "6666666666",
+      "id": 4
     }
   ],
   "appointments": [
@@ -80,7 +92,7 @@
       }
     },
     {
-      "doctorId": 3,
+      "doctorId": 2,
       "date": "2026-12-24",
       "time": "16:00",
       "phone": "1111111111",
@@ -88,6 +100,53 @@
       "status": "booked",
       "bookedAt": 1798095057782,
       "id": 2
+    },
+    {
+      "doctorId": 2,
+      "date": "2026-12-27",
+      "time": "12:00",
+      "phone": "8888888888",
+      "name": "muttu",
+      "status": "booked",
+      "bookedAt": 1798273627976,
+      "id": 3,
+      "fromDoctorId": 1
+    },
+    {
+      "name": "rohan",
+      "phone": "6666666666",
+      "reason": "fghjk",
+      "doctorId": 2,
+      "date": "2026-12-26",
+      "time": "17:00",
+      "emergency": true,
+      "status": "done",
+      "bookedAt": 1798273765952,
+      "id": 4,
+      "record": {
+        "name": "rohan",
+        "medicines": [
+          {
+            "name": "vvbnm",
+            "morning": true,
+            "afternoon": false,
+            "night": true
+          },
+          {
+            "name": "rtyjk",
+            "morning": true,
+            "afternoon": true,
+            "night": true
+          }
+        ],
+        "age": "44",
+        "height": "444",
+        "weight": "4",
+        "pulse": "44",
+        "sugar": "44",
+        "bp": "55",
+        "description": "dfghjk"
+      }
     }
   ],
   "contacts": {

@@ -19,11 +19,13 @@ import Book from './components/patient/Book'
 import Slots from './components/patient/Slots'
 import MyTreatment from './components/patient/MyTreatment'
 import Help from './components/patient/Help'
+import About from './pages/About'
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/about" element={<About />} />
       <Route path="/patient" element={<PatientLogin />} />
       <Route path="/admin" element={<SelectList role="admin" />} />
       <Route path="/doctor" element={<SelectList role="doctor" />} />
