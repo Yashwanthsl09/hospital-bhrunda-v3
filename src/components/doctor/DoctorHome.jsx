@@ -1,68 +1,52 @@
-
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { Button } from "@mui/material";
+import { CalendarCheck, Clock, FileText, Siren } from "lucide-react";
 import { useData } from "../../DataContext";
 import { today } from "../../api";
-import DashboardHero from "../common/DashboardHero";
+import { Banner, Stats, Card, TreatmentChart, Donut, SlotChart, nextDays, slotsFor, monthly } from "../common/Dashboard";
 
 export default function DoctorHome() {
   const { id } = useParams();
   const { db } = useData();
-
-  const doctor = db.doctors.find(
-    (d) => String(d.id) === id
-  );
-
-  const mine = db.appointments.filter(
-    (a) =>
-      String(a.doctorId) === id &&
-      a.status === "booked"
-  );
-
-  const waitingToday = mine.filter(
-    (a) => a.date === today()
-  ).length;
+  const navigate = useNavigate();
+  const doctor = db.doctors.find((d) => String(d.id) === id);
+  const mine = db.appointments.filter((a) => a.doctorId === doctor.id);
+  const done = mine.filter((a) => a.status === "done");
+  const waiting = mine.filter((a) => a.status === "booked");
+  const todays = waiting.filter((a) => a.date === today()).sort((a, b) => a.time.localeCompare(b.time));
+  const slots = nextDays().map((date) => {
+    const s = slotsFor(db, doctor, date);
+    return { day: date.slice(5) + (s.leave ? " (leave)" : ""), Booked: s.booked, Free: s.free };
+  });
 
   return (
-    <div className="w-full space-y-5">
-
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800">
-          Welcome, {doctor?.name}
-        </h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Manage your appointments and patient visits.
-        </p>
+    <>
+      <Banner title={`Welcome, ${doctor.name}`} text="Your patients and availability" />
+      <Stats items={[
+        { label: "Waiting today", value: todays.length, Icon: Clock },
+        { label: "All waiting", value: waiting.length, Icon: CalendarCheck },
+        { label: "Emergency cases", value: waiting.filter((a) => a.emergency).length, Icon: Siren },
+        { label: "Treated", value: done.length, Icon: FileText },
+      ]} />
+      <Card title="Today’s schedule">
+        {!todays.length && <p className="text-slate-500">No patients waiting today.</p>}
+        {todays.map((a) => (
+          <div key={a.id} className={`mb-2 flex items-center justify-between gap-2 rounded-xl border-l-4 p-3 ${a.emergency ? "border-red-600 bg-red-50" : "border-teal-600 bg-slate-50"}`}>
+            <span><b>{a.time}</b> {a.name}</span>
+            <Button size="small" variant="contained" onClick={() => navigate(`/doctor/${id}/treat/${a.id}`)}>Open</Button>
+          </div>
+        ))}
+      </Card>
+      <div className="grid gap-3 md:grid-cols-2">
+        <Card title="My treatments by month"><TreatmentChart data={monthly(done)} /></Card>
+        <Card title="Type of cases treated">
+          <Donut data={[
+            { name: "Regular", value: done.filter((a) => !a.emergency).length },
+            { name: "Emergency", value: done.filter((a) => a.emergency).length },
+          ]} />
+        </Card>
       </div>
-
-      <DashboardHero />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-        <div className="bg-white rounded-xl shadow-sm border p-5 border-l-4 border-blue-500">
-          <p className="text-gray-500 text-sm">
-            Waiting Today
-          </p>
-          <h2 className="text-3xl font-bold text-blue-600 mt-2">
-            {waitingToday}
-          </h2>
-          <p className="text-xs text-gray-400 mt-2">
-            Patients scheduled for today
-          </p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border p-5 border-l-4 border-green-500">
-          <p className="text-gray-500 text-sm">
-            All Waiting Appointments
-          </p>
-          <h2 className="text-3xl font-bold text-green-600 mt-2">
-            {mine.length}
-          </h2>
-          <p className="text-xs text-gray-400 mt-2">
-            Total booked appointments
-          </p>
-        </div>
-
-      </div>
-    </div>
+      <Card title="My availability, next 7 days"><SlotChart data={slots} /></Card>
+    </>
   );
 }

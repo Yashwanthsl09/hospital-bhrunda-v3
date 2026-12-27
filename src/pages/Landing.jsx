@@ -12,7 +12,7 @@ import "swiper/css/pagination";
 import { useData } from "../DataContext";
 
 // Put s2.png inside your public folder
-const BACKGROUND = "/s2.png";
+const BACKGROUND = "/s22.png";
 
 const roles = [
   { path: "admin", label: "Admin", hint: "Manage staff and hospital records", Icon: ShieldCheck },

@@ -1,62 +1,69 @@
-
+import { useNavigate } from "react-router-dom";
+import { Button } from "@mui/material";
+import { CalendarCheck, FileText, Siren, Stethoscope, Users } from "lucide-react";
 import { useData } from "../../DataContext";
 import { today } from "../../api";
-import DashboardHero from "../common/DashboardHero";
+import { Banner, Stats, Card, TreatmentChart, Donut, SlotChart, nextDays, slotsFor, monthly } from "../common/Dashboard";
 
 export default function AdminHome() {
   const { db } = useData();
+  const navigate = useNavigate();
+  const done = db.appointments.filter((a) => a.status === "done");
+  const days = nextDays();
 
-  const todayAppointments = db.appointments.filter(
-    (a) => a.date === today()
-  ).length;
+  const slots = days.map((date) => {
+    const all = db.doctors.map((d) => slotsFor(db, d, date));
+    return {
+      day: date.slice(5),
+      Booked: all.reduce((sum, s) => sum + s.booked, 0),
+      Free: all.reduce((sum, s) => sum + s.free, 0),
+    };
+  });
+  const byDoctor = db.doctors.map((d) => ({ name: d.name, value: done.filter((a) => a.doctorId === d.id).length }));
 
   return (
-    <div className="w-full space-y-5">
-
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800">
-          Admin Dashboard
-        </h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Manage hospital activities and monitor overall performance.
-        </p>
+    <>
+      <Banner title="Admin dashboard" text="Hospital Bhrunda at a glance" />
+      <Button variant="contained" color="error" size="large" startIcon={<Siren />} onClick={() => navigate("../emergency", { replace: true })}>
+        Emergency booking
+      </Button>
+      <Stats items={[
+        { label: "Doctors", value: db.doctors.length, Icon: Stethoscope },
+        { label: "Patients", value: db.patients.length, Icon: Users },
+        { label: "Appointments today", value: db.appointments.filter((a) => a.date === today()).length, Icon: CalendarCheck },
+        { label: "Treatments", value: done.length, Icon: FileText },
+      ]} />
+      <div className="grid gap-3 md:grid-cols-2">
+        <Card title="Treatments by month"><TreatmentChart data={monthly(done)} /></Card>
+        <Card title="Treatments by doctor"><Donut data={byDoctor} /></Card>
       </div>
-
-      <DashboardHero />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-        <div className="bg-white rounded-xl shadow-sm border p-5 border-l-4 border-blue-500">
-          <p className="text-gray-500 text-sm">Total Doctors</p>
-          <h2 className="text-3xl font-bold text-blue-600 mt-2">
-            {db.doctors.length}
-          </h2>
-          <p className="text-xs text-gray-400 mt-2">
-            Registered medical professionals
-          </p>
+      <Card title="Slots in the next 7 days"><SlotChart data={slots} /></Card>
+      <Card title="Doctor availability (free slots)">
+        <div className="overflow-x-auto">
+          <table className="w-full text-center text-sm">
+            <thead>
+              <tr><th className="text-left">Doctor</th>{days.map((d) => <th key={d} className="p-2">{d.slice(5)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {db.doctors.map((doctor) => (
+                <tr key={doctor.id} className="border-t">
+                  <td className="p-2 text-left font-semibold">{doctor.name}</td>
+                  {days.map((date) => {
+                    const s = slotsFor(db, doctor, date);
+                    return (
+                      <td key={date} className="p-1">
+                        <span className={`block rounded-lg px-2 py-1 ${s.leave ? "bg-red-100 text-red-700" : s.free ? "bg-green-100 text-green-800" : "bg-slate-100"}`}>
+                          {s.leave ? "Leave" : s.free || "Full"}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <div className="bg-white rounded-xl shadow-sm border p-5 border-l-4 border-green-500">
-          <p className="text-gray-500 text-sm">Total Patients</p>
-          <h2 className="text-3xl font-bold text-green-600 mt-2">
-            {db.patients.length}
-          </h2>
-          <p className="text-xs text-gray-400 mt-2">
-            Registered patients
-          </p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border p-5 border-l-4 border-purple-500 sm:col-span-2 lg:col-span-1">
-          <p className="text-gray-500 text-sm">Appointments Today</p>
-          <h2 className="text-3xl font-bold text-purple-600 mt-2">
-            {todayAppointments}
-          </h2>
-          <p className="text-xs text-gray-400 mt-2">
-            Total appointments scheduled today
-          </p>
-        </div>
-
-      </div>
-    </div>
+      </Card>
+    </>
   );
 }

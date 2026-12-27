@@ -88,7 +88,7 @@ export default function PatientLogin() {
         {message && (
           <p
             role="alert"
-            className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-800"
+            className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-rose-600"
           >
             {message}
           </p>
@@ -118,7 +118,11 @@ export default function PatientLogin() {
         >
           ← Back to Home
         </Button>
+        <p className="mt-2 border-t border-slate-200 pt-4 text-center text-xs text-emerald-900">
+  © {new Date().getFullYear()} Hospital Bhrunda. Patient care, your priority.
+</p>
       </form>
+      
     </main>
   );
 }
